@@ -1,0 +1,540 @@
+
+<!-- saved from url=(0119)file:///Users/benuaggarwal/Library/CloudStorage/OneDrive-MilestoneInternetMarketing/Desktop/pod_scorecard_v6_light.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.app{background:#f5f5f3;font-family:'Inter','SF Pro Display','Roboto','Helvetica Neue',sans-serif;padding-bottom:3rem;color:#1a1a1a}
+input,textarea,select,button{font-family:'Inter','SF Pro Display','Roboto','Helvetica Neue',sans-serif}
+
+.hdr{background:#fff;border-bottom:1px solid #e8e6e0;padding:1.2rem 1.4rem}
+.pod-name-input{background:none;border:none;border-bottom:2px solid #e0ddd8;color:#111;font-size:28px;font-weight:700;width:100%;padding:0 0 4px;outline:none;font-family:inherit;letter-spacing:-.3px}
+.pod-name-input:focus{border-bottom-color:#888}
+.pod-name-input::placeholder{color:#ccc}
+.hdr-row2{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px}
+.pod-date-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.date-lbl{font-size:12px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.08em}
+.date-input{background:#f5f5f3;border:1px solid #e0ddd8;color:#333;font-size:14px;font-weight:400;padding:5px 10px;border-radius:6px;outline:none;font-family:inherit}
+.date-input:focus{border-color:#aaa}
+.score-block{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.score-num{font-size:64px;font-weight:700;color:#111;line-height:1;letter-spacing:-2px}
+.score-right .denom{font-size:14px;font-weight:500;color:#bbb;margin-bottom:6px}
+.tier-badge{font-size:13px;font-weight:600;padding:5px 12px;border-radius:20px;display:inline-block}
+.members-row{margin-top:14px;border-top:1px solid #eeece8;padding-top:12px}
+.members-lbl{font-size:12px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.members-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:flex;align-items:center;gap:6px;background:#f5f5f3;border:1px solid #e0ddd8;border-radius:20px;padding:5px 12px 5px 6px;font-size:14px;font-weight:500;color:#444}
+.chip-av{width:24px;height:24px;border-radius:50%;background:#e8e6e0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#888;flex-shrink:0}
+.chip-del{background:none;border:none;color:#ccc;cursor:pointer;font-size:14px;padding:0;line-height:1;margin-left:3px}
+.chip-del:hover{color:#666}
+.add-input{background:#f5f5f3;border:1px solid #e0ddd8;color:#333;font-size:14px;padding:5px 11px;border-radius:6px;outline:none;width:150px;font-family:inherit}
+.add-input:focus{border-color:#aaa}
+.add-btn{background:#fff;border:1px solid #e0ddd8;color:#666;font-size:13px;font-weight:500;padding:5px 12px;border-radius:6px;cursor:pointer;transition:all .15s}
+.add-btn:hover{border-color:#aaa;color:#333;background:#f5f5f3}
+
+.nav{display:flex;background:#fff;border-bottom:1px solid #e8e6e0;overflow-x:auto}
+.nb{background:none;border:none;padding:12px 15px;font-size:13px;font-weight:600;color:#bbb;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s;font-family:inherit}
+.nb:hover{color:#555}
+.nb.on{color:#111;border-bottom-color:#111}
+
+.body{padding:1.2rem 1.4rem}
+.tc{display:none}.tc.on{display:block}
+.sec-lbl{font-size:11px;font-weight:700;color:#bbb;letter-spacing:.12em;text-transform:uppercase;margin:1.4rem 0 .9rem}
+
+.alerts-hdr{font-size:16px;font-weight:600;color:#333;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.alert-card{border-radius:10px;border:1px solid;cursor:pointer;margin-bottom:8px;overflow:hidden;transition:all .15s;background:#fff}
+.alert-card:hover{transform:translateY(-1px)}
+.alert-header{display:flex;align-items:center;gap:10px;padding:13px 15px}
+.alert-icon{font-size:20px;flex-shrink:0}
+.alert-msg{font-size:15px;font-weight:600;flex:1;line-height:1.3}
+.alert-pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;flex-shrink:0}
+.alert-chev{font-size:16px;color:#ccc;transition:transform .2s;flex-shrink:0}
+.alert-card.open .alert-chev{transform:rotate(180deg)}
+.alert-body{display:none;padding:0 15px 14px;border-top:1px solid}
+.alert-card.open .alert-body{display:block}
+.alert-sect-lbl{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:10px 0 5px}
+.alert-txt{font-size:14px;font-weight:400;line-height:1.75}
+.alert-fix-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid;font-size:13px;font-weight:600;padding:7px 15px;border-radius:7px;cursor:pointer;margin-top:10px;font-family:inherit;background:none;transition:all .15s}
+.aw{border-color:#f5d8a0}
+.aw .alert-icon,.aw .alert-msg{color:#c07800}
+.aw .alert-pill{background:#fff8e6;color:#c07800;border:1px solid #f5d8a0}
+.aw .alert-body{border-color:#f5e8c8;background:#fffdf5}
+.aw .alert-sect-lbl,.aw .alert-txt{color:#a06000}
+.aw .alert-fix-btn{border-color:#f0c060;color:#c07800}
+.aw .alert-fix-btn:hover{background:#fff8e6}
+.ad{border-color:#f5c8c8}
+.ad .alert-icon,.ad .alert-msg{color:#c03030}
+.ad .alert-pill{background:#fff5f5;color:#c03030;border:1px solid #f5c8c8}
+.ad .alert-body{border-color:#fce0e0;background:#fffafa}
+.ad .alert-sect-lbl,.ad .alert-txt{color:#a02020}
+.ad .alert-fix-btn{border-color:#f0a0a0;color:#c03030}
+.ad .alert-fix-btn:hover{background:#fff5f5}
+.ai{border-color:#c0d8f5}
+.ai .alert-icon,.ai .alert-msg{color:#1a60b0}
+.ai .alert-pill{background:#f0f7ff;color:#1a60b0;border:1px solid #c0d8f5}
+.ai .alert-body{border-color:#d8eaf8;background:#f8fbff}
+.ai .alert-sect-lbl,.ai .alert-txt{color:#1450a0}
+.ai .alert-fix-btn{border-color:#a0c8f0;color:#1a60b0}
+.ai .alert-fix-btn:hover{background:#f0f7ff}
+
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.pc{background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.1rem 1.3rem;transition:border-color .2s}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px}
+.pname{font-size:15px;font-weight:600;color:#111;line-height:1.3}
+.psub{font-size:12px;font-weight:400;color:#bbb;margin-top:3px}
+.pscore-num{font-size:24px;font-weight:700;color:#111}
+.pmax{font-size:13px;font-weight:400;color:#ccc}
+.pbar{height:4px;background:#f0eee8;border-radius:2px;margin:6px 0 10px;overflow:hidden}
+.pbfill{height:100%;border-radius:2px;transition:width .3s}
+.ck-list{display:flex;flex-direction:column;gap:6px;margin-bottom:9px}
+.ck{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:400;color:#bbb;cursor:pointer;padding:2px 0;line-height:1.5}
+.ck input{accent-color:#3a9e50;width:15px;height:15px;flex-shrink:0;margin-top:2px}
+.ck.on{color:#333}
+.sl-row{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.sl-row label{font-size:12px;font-weight:500;color:#aaa;width:140px;flex-shrink:0}
+.sl-row input[type=range]{flex:1;accent-color:#378ADD}
+.sl-val{font-size:13px;font-weight:600;color:#888;min-width:28px;text-align:right}
+.bns{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#aaa;cursor:pointer;margin-top:5px;line-height:1.5}
+.bns input{accent-color:#e09020;width:15px;height:15px;flex-shrink:0;margin-top:2px}
+.bns-pill{background:#fff8e6;color:#c07800;border:1px solid #f5d8a0;border-radius:4px;padding:1px 7px;margin-left:4px;font-size:11px;font-weight:600}
+.pen{font-size:12px;font-weight:500;color:#ddd;margin-top:9px;padding-top:9px;border-top:1px solid #f0eee8;display:flex;align-items:flex-start;gap:4px}
+
+.speed-block{background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:12px}
+.speed-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.speed-ttl{font-size:16px;font-weight:700;color:#111;display:flex;align-items:center;gap:7px}
+.speed-pts-lbl{font-size:12px;font-weight:500;color:#bbb}
+.sdesc{font-size:13px;color:#aaa;margin-bottom:12px;line-height:1.6}
+.sdial-row{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.dial-svg{width:60px;height:60px;flex-shrink:0}
+.dial-svg circle{fill:none;stroke-width:5;stroke-linecap:round}
+.snum{font-size:32px;font-weight:700;color:#111;letter-spacing:-1px}
+.ssub{font-size:14px;font-weight:500;color:#aaa;margin-top:2px}
+.stiers{display:flex;gap:6px;flex-wrap:wrap}
+.stbtn{background:#f5f5f3;border:1px solid #e8e6e0;color:#888;font-size:12px;font-weight:500;padding:6px 12px;border-radius:6px;cursor:pointer;font-family:inherit;transition:all .15s}
+.stbtn:hover{border-color:#aaa;color:#333;background:#eee}
+.stbtn.on{border-color:#e09020;color:#c07800;background:#fff8e6}
+
+.bp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px}
+.bpc{background:#fff;border:1px solid #e8e6e0;border-radius:10px;padding:11px 12px;cursor:pointer;transition:all .18s;position:relative}
+.bpc:hover{border-color:#ccc;background:#fafaf8}
+.bpc.active{background:rgba(var(--ar),.06);border-color:rgba(var(--ar),.4)}
+.bpc.scored{border-color:#c8e8b0;background:#f8fff4}
+.bpc-icon{font-size:20px;color:#ddd;margin-bottom:6px;display:block;transition:color .18s}
+.bpc.active .bpc-icon,.bpc.scored .bpc-icon{color:var(--ac)}
+.bpc-lbl{font-size:12px;font-weight:600;color:#bbb;line-height:1.3;transition:color .18s}
+.bpc.active .bpc-lbl,.bpc.scored .bpc-lbl{color:#333}
+.bpc-pts{font-size:20px;font-weight:700;color:#e8e6e0;margin-top:3px;transition:color .18s}
+.bpc.active .bpc-pts,.bpc.scored .bpc-pts{color:var(--ac)}
+.bpc-max{font-size:11px;font-weight:500;color:#ddd}
+.ring{position:absolute;top:9px;right:9px;width:26px;height:26px}
+.ring circle{fill:none;stroke-width:2.5;stroke-linecap:round}
+.bpd{background:#fff;border:1px solid;border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:9px;display:none}
+.bpd.open{display:block}
+.bpd-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.bpd-title{font-size:15px;font-weight:700;color:#111;display:flex;align-items:center;gap:8px}
+.bpd-close{background:none;border:none;color:#ccc;cursor:pointer;font-size:18px;padding:0}
+.bpd-close:hover{color:#555}
+.sub-lbl{font-size:11px;font-weight:700;color:#ccc;text-transform:uppercase;letter-spacing:.1em;margin:10px 0 6px}
+
+.wi-box{background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:10px}
+.wi-h{font-size:18px;font-weight:700;color:#111;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.wi-sub{font-size:13px;color:#aaa;margin-bottom:16px;line-height:1.6}
+.wi-row{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.wi-lbl{font-size:13px;font-weight:500;color:#aaa;width:140px;flex-shrink:0}
+.wi-sl{flex:1;accent-color:#7F77DD}
+.wi-v{font-size:14px;font-weight:700;color:#555;min-width:26px;text-align:right}
+.wi-result{margin-top:14px;padding:14px 16px;background:#f5f5f3;border-radius:10px;border:1px solid #e8e6e0;display:flex;align-items:center;justify-content:space-between}
+.wi-big{font-size:48px;font-weight:700;color:#111;letter-spacing:-2px;line-height:1}
+.wi-tlbl{font-size:13px;font-weight:500;color:#aaa;margin-top:4px}
+.wi-delta{font-size:16px;font-weight:700}
+.pos{color:#3a9e50}.neg{color:#c03030}.neu{color:#bbb}
+.wibtn{background:#fff;border:1px solid #e0ddd8;color:#666;font-size:13px;font-weight:500;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit;margin-top:10px;margin-right:6px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.wibtn:hover{border-color:#aaa;color:#111}
+.wi-cmp-box{background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.1rem 1.3rem}
+.wi-cmp-h{font-size:14px;font-weight:600;color:#aaa;margin-bottom:11px}
+.wi-row2{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.wi-rl{width:130px;font-size:12px;font-weight:500;color:#bbb;flex-shrink:0}
+.wi-bars{flex:1;position:relative;height:6px;background:#f0eee8;border-radius:3px;overflow:hidden}
+.wi-bc{position:absolute;height:100%;border-radius:3px;opacity:.3}
+.wi-bn{position:absolute;height:100%;border-radius:3px;transition:width .3s}
+.wi-rv{width:24px;text-align:right;font-size:13px;font-weight:600;color:#888}
+.wi-rd{width:28px;text-align:right;font-size:13px;font-weight:700}
+
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mc{background:#fff;border:1px solid #e8e6e0;border-radius:10px;padding:1rem 1.1rem}
+.mc-lbl{font-size:11px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.mc-val{font-size:32px;font-weight:700;color:#111;letter-spacing:-1px}
+.mc-sub{font-size:12px;color:#ccc;margin-top:3px}
+.radar-wrap{max-width:300px;margin:1rem auto}
+.hm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.hm-cell{border-radius:8px;padding:10px 8px;text-align:center}
+.hm-lbl{font-size:11px;font-weight:700;letter-spacing:.03em;margin-bottom:3px;opacity:.8}
+.hm-sc{font-size:16px;font-weight:700}
+.fn-rows{display:flex;flex-direction:column;gap:8px}
+.fn-row{display:flex;align-items:center;gap:9px}
+.fn-lbl{font-size:13px;font-weight:500;color:#aaa;width:130px;flex-shrink:0}
+.fn-bw{flex:1;height:14px;background:#f0eee8;border-radius:7px;overflow:hidden}
+.fn-bf{height:100%;border-radius:7px;transition:width .3s}
+.fn-pct{font-size:13px;font-weight:600;color:#888;width:34px;text-align:right}
+
+.notes-box{background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:10px}
+.notes-lbl{font-size:13px;font-weight:600;color:#888;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.notes-ta{background:#fafaf8;border:1px solid #e8e6e0;color:#333;font-size:14px;line-height:1.75;padding:11px 13px;border-radius:8px;width:100%;resize:vertical;outline:none;font-family:inherit}
+.notes-ta:focus{border-color:#aaa}
+.notes-ta::placeholder{color:#ccc}
+.rec-input{background:#fafaf8;border:1px solid #e8e6e0;color:#333;font-size:14px;padding:9px 13px;border-radius:8px;width:100%;outline:none;font-family:inherit}
+.rec-input:focus{border-color:#aaa}
+.rec-input::placeholder{color:#ccc}
+.save-btn{background:#fff;border:1px solid #e0ddd8;color:#666;font-size:14px;font-weight:500;padding:8px 18px;border-radius:8px;cursor:pointer;font-family:inherit;margin-top:9px;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.save-btn:hover{border-color:#aaa;color:#111}
+.save-ok{font-size:13px;font-weight:600;color:#3a9e50;margin-left:10px;opacity:0;transition:opacity .3s}
+
+.oc-section-title{font-size:20px;font-weight:700;color:#111;margin:1.4rem 0 .4rem;display:flex;align-items:center;gap:9px}
+.oc-subtitle{font-size:14px;color:#aaa;margin-bottom:1rem;line-height:1.6}
+.oc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.oc-exit{background:#fff;border:1.5px solid #e8e6e0;border-radius:10px;padding:12px 13px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.oc-exit:hover{border-color:#bbb;background:#fafaf8}
+.oc-exit.on{background:#f0faf0;border-color:#5ab870}
+.oc-exit-icon{font-size:22px;color:#ddd;transition:color .2s}
+.oc-exit.on .oc-exit-icon{color:#3a9e50}
+.oc-exit-lbl{font-size:14px;font-weight:600;color:#bbb;line-height:1.3;transition:color .2s}
+.oc-exit.on .oc-exit-lbl{color:#2a7a40}
+.oc-exit-check{font-size:11px;font-weight:600;color:#ddd;transition:color .2s}
+.oc-exit.on .oc-exit-check{color:#5ab870}
+
+.mult-card{background:#fff;border:1.5px solid #e8e6e0;border-radius:10px;padding:12px 13px;cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;gap:10px}
+.mult-card:hover{border-color:#aac8f0;background:#f8fbff}
+.mult-card.on{background:#f0f6ff;border-color:#5090d0}
+.mc-icon{font-size:20px;color:#ddd;flex-shrink:0;margin-top:1px;transition:color .2s}
+.mult-card.on .mc-icon{color:#1a60b0}
+.mult-card-txt{font-size:14px;font-weight:600;color:#bbb;line-height:1.4;transition:color .2s}
+.mult-card.on .mult-card-txt{color:#1a4a90}
+.mult-card-sub{font-size:12px;color:#ccc;margin-top:2px;transition:color .2s}
+.mult-card.on .mult-card-sub{color:#4080b0}
+
+.bloc-card{background:#fff;border:1.5px solid #e8e6e0;border-radius:10px;padding:12px 13px;cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;gap:10px}
+.bloc-card:hover{border-color:#f0a0a0;background:#fffafa}
+.bloc-card.on{background:#fff5f5;border-color:#e07070}
+.bc-icon{font-size:20px;color:#ddd;flex-shrink:0;margin-top:1px;transition:color .2s}
+.bloc-card.on .bc-icon{color:#c03030}
+.bloc-card-txt{font-size:14px;font-weight:600;color:#bbb;line-height:1.4;transition:color .2s}
+.bloc-card.on .bloc-card-txt{color:#a02020}
+.bloc-card-sub{font-size:12px;color:#ccc;margin-top:2px;transition:color .2s}
+.bloc-card.on .bloc-card-sub{color:#c05050}
+
+.rit-list{display:flex;flex-direction:column;gap:7px}
+.rit-item{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border-radius:10px;border:1px solid #e8e6e0;background:#fff;cursor:pointer;transition:background .15s}
+.rit-item:hover{background:#fafaf8}
+.rit-item input{accent-color:#378ADD;width:16px;height:16px;flex-shrink:0;margin-top:2px}
+.rit-t{font-size:15px;font-weight:600;color:#333}
+.rit-d{font-size:13px;color:#aaa;margin-top:4px;line-height:1.6}
+.divider{height:1px;background:#eeece8;margin:1.2rem 0}
+.culture-score-bar{padding:12px 14px;background:#f5f5f3;border-radius:8px;border:1px solid #e8e6e0;margin-top:10px}
+</style>
+
+</head><body><div class="app">
+<div class="hdr">
+  <input class="pod-name-input" id="podName" placeholder="Name your POD...">
+  <div class="hdr-row2">
+    <div class="pod-date-row">
+      <span class="date-lbl"><i class="ti ti-calendar" aria-hidden="true" style="font-size:13px;margin-right:4px;vertical-align:-1px"></i>Meeting date</span>
+      <input type="date" class="date-input" id="meetDate">
+      <span style="font-size:13px;color:#ccc">to</span>
+      <input type="date" class="date-input" id="meetEnd">
+    </div>
+    <div class="score-block">
+      <div class="score-num" id="bigScore">0</div>
+      <div class="score-right">
+        <div class="denom">/ 100 pts</div>
+        <div class="tier-badge" id="tierBadge" style="background: rgb(255, 245, 245); color: rgb(144, 16, 16); border: 1px solid rgb(240, 160, 160);">Siloed / Misaligned</div>
+      </div>
+    </div>
+  </div>
+  <div class="members-row">
+    <div class="members-lbl"><i class="ti ti-users" aria-hidden="true" style="font-size:14px;margin-right:5px;vertical-align:-1px"></i>POD members</div>
+    <div class="members-chips" id="chipsWrap">
+      <div style="display:flex;align-items:center;gap:6px">
+        <input class="add-input" id="memIn" placeholder="Add member..." onkeydown="if(event.key===&#39;Enter&#39;)addMem()">
+        <button class="add-btn" onclick="addMem()"><i class="ti ti-plus" aria-hidden="true" style="font-size:13px;margin-right:3px"></i>Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nb on" onclick="showTab(&#39;score&#39;,this)"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i> Score</button>
+  <button class="nb" onclick="showTab(&#39;alerts&#39;,this)"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Alerts</button>
+  <button class="nb" onclick="showTab(&#39;best&#39;,this)"><i class="ti ti-star" aria-hidden="true"></i> Best Practices</button>
+  <button class="nb" onclick="showTab(&#39;whatif&#39;,this)"><i class="ti ti-wand" aria-hidden="true"></i> What-If</button>
+  <button class="nb" onclick="showTab(&#39;dash&#39;,this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</button>
+  <button class="nb" onclick="showTab(&#39;notes&#39;,this)"><i class="ti ti-notes" aria-hidden="true"></i> Meeting Notes</button>
+  <button class="nb" onclick="showTab(&#39;culture&#39;,this)"><i class="ti ti-flame" aria-hidden="true"></i> Culture</button>
+  <button class="nb" onclick="showTab(&#39;rituals&#39;,this)"><i class="ti ti-repeat" aria-hidden="true"></i> Rituals</button>
+</div>
+
+<div class="body">
+
+<div class="tc on" id="tc-score">
+  <div class="speed-block">
+    <div class="speed-top">
+      <div class="speed-ttl"><i class="ti ti-bolt" aria-hidden="true" style="color:#e09020;font-size:18px"></i>Speed &amp; Urgency</div>
+      <div class="speed-pts-lbl">10 pts</div>
+    </div>
+    <div class="sdesc">How fast is the team moving? Are decisions made with urgency and clear ownership?</div>
+    <div class="sdial-row">
+      <svg class="dial-svg" viewBox="0 0 60 60" role="img" aria-label="Speed dial">
+        <circle cx="30" cy="30" r="24" style="stroke:#f0eee8;fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:150.8"></circle>
+        <circle cx="30" cy="30" r="24" id="dialFill" style="fill:none;stroke:#e09020;stroke-width:5;stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8;transform:rotate(-90deg);transform-origin:30px 30px;transition:stroke-dashoffset .4s,stroke .4s"></circle>
+      </svg>
+      <div>
+        <div class="snum"><span id="sPts">0</span><span style="font-size:18px;font-weight:500;color:#ccc"> / 10</span></div>
+        <div class="ssub" id="sLbl">Not rated</div>
+      </div>
+    </div>
+    <div class="stiers" id="stiers">
+      <button class="stbtn" onclick="setSpd(0,&#39;Not rated&#39;)">Not rated</button>
+      <button class="stbtn" onclick="setSpd(2,&#39;Slow / Reactive&#39;)">Slow / Reactive</button>
+      <button class="stbtn" onclick="setSpd(5,&#39;Moderate pace&#39;)">Moderate pace</button>
+      <button class="stbtn" onclick="setSpd(7,&#39;Moving fast&#39;)">Moving fast</button>
+      <button class="stbtn" onclick="setSpd(10,&#39;Execution velocity&#39;)">Execution velocity</button>
+    </div>
+    <div class="ck-list" style="margin-top:12px" id="spdCks"><label class="ck"><input type="checkbox" onchange="togSC(&#39;Blockers resolved in-meeting&#39;,this.checked)"> Blockers resolved in-meeting</label><label class="ck"><input type="checkbox" onchange="togSC(&#39;All owners assigned&#39;,this.checked)"> All owners assigned</label><label class="ck"><input type="checkbox" onchange="togSC(&#39;Timelines committed on call&#39;,this.checked)"> Timelines committed on call</label></div>
+  </div>
+  <div class="pg" id="pgrid"><div class="pc" style="border-left:3px solid #378ADD"><div class="ptop"><div><div class="pname">Business Metrics &amp; Outcome Ownership</div><div class="psub">Ensure discussions connect to measurable business impact.</div></div><div style="text-align:right;flex-shrink:0;margin-left:12px"><span class="pscore-num" id="psc-biz">0</span><span class="pmax"> / 15</span></div></div><div class="pbar"><div class="pbfill" id="pbf-biz" style="width:0%;background:#c03030"></div></div><div class="ck-list"><label class="ck"><input type="checkbox" onchange="togPC(&#39;biz&#39;,&#39;Success metrics defined&#39;,this.checked)"> Success metrics defined</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;biz&#39;,&#39;Business owner identified&#39;,this.checked)"> Business owner identified</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;biz&#39;,&#39;Customer impact articulated&#39;,this.checked)"> Customer impact articulated</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;biz&#39;,&#39;Outcomes prioritized over activities&#39;,this.checked)"> Outcomes prioritized over activities</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;biz&#39;,&#39;Goals tied to company priorities&#39;,this.checked)"> Goals tied to company priorities</label></div><div class="sl-row"><label>Revenue impact</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;biz&#39;,&#39;rv&#39;,this.value)"><span class="sl-val" id="psv-biz-rv">0</span></div><div class="sl-row"><label>Customer impact</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;biz&#39;,&#39;ci&#39;,this.value)"><span class="sl-val" id="psv-biz-ci">0</span></div><div class="pen"><i class="ti ti-ban" aria-hidden="true" style="font-size:12px;flex-shrink:0;margin-top:1px"></i><span>Penalty: Tactical discussions without measurable outcomes</span></div></div><div class="pc" style="border-left:3px solid #1D9E75"><div class="ptop"><div><div class="pname">Cross-Functional Alignment &amp; Shared Ownership</div><div class="psub">Eliminate silo behavior and improve orchestration.</div></div><div style="text-align:right;flex-shrink:0;margin-left:12px"><span class="pscore-num" id="psc-cross">0</span><span class="pmax"> / 15</span></div></div><div class="pbar"><div class="pbfill" id="pbf-cross" style="width:0%;background:#c03030"></div></div><div class="ck-list"><label class="ck"><input type="checkbox" onchange="togPC(&#39;cross&#39;,&#39;Goals documented and visible&#39;,this.checked)"> Goals documented and visible</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;cross&#39;,&#39;Teams aligned on priorities&#39;,this.checked)"> Teams aligned on priorities</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;cross&#39;,&#39;Shared accountability established&#39;,this.checked)"> Shared accountability established</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;cross&#39;,&#39;Dependencies discussed openly&#39;,this.checked)"> Dependencies discussed openly</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;cross&#39;,&#39;Teams understand upstream/downstream impact&#39;,this.checked)"> Teams understand upstream/downstream impact</label></div><div class="sl-row"><label>Shared goals clarity</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;cross&#39;,&#39;sg&#39;,this.value)"><span class="sl-val" id="psv-cross-sg">0</span></div><div class="sl-row"><label>Dependency management</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;cross&#39;,&#39;dp&#39;,this.value)"><span class="sl-val" id="psv-cross-dp">0</span></div><label class="bns"><input type="checkbox" onchange="togPB(&#39;cross&#39;,&#39;cb&#39;,this.checked)"> +3 if multiple teams solve blockers live<span class="bns-pill">+3</span></label><div class="pen"><i class="ti ti-ban" aria-hidden="true" style="font-size:12px;flex-shrink:0;margin-top:1px"></i><span>Penalty: One function dominating without shared ownership</span></div></div><div class="pc" style="border-left:3px solid #d07800"><div class="ptop"><div><div class="pname">Full Funnel Alignment</div><div class="psub">Ensure alignment across the entire customer lifecycle.</div></div><div style="text-align:right;flex-shrink:0;margin-left:12px"><span class="pscore-num" id="psc-funnel">0</span><span class="pmax"> / 15</span></div></div><div class="pbar"><div class="pbfill" id="pbf-funnel" style="width:0%;background:#c03030"></div></div><div class="ck-list"><label class="ck"><input type="checkbox" onchange="togPC(&#39;funnel&#39;,&#39;Presales aligned with product direction&#39;,this.checked)"> Presales aligned with product direction</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;funnel&#39;,&#39;Sales messaging aligned with capabilities&#39;,this.checked)"> Sales messaging aligned with capabilities</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;funnel&#39;,&#39;Onboarding readiness reviewed&#39;,this.checked)"> Onboarding readiness reviewed</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;funnel&#39;,&#39;Enablement plans defined&#39;,this.checked)"> Enablement plans defined</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;funnel&#39;,&#39;Adoption and expansion opportunities tracked&#39;,this.checked)"> Adoption and expansion opportunities tracked</label></div><div class="sl-row"><label>Funnel coverage</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;funnel&#39;,&#39;fc&#39;,this.value)"><span class="sl-val" id="psv-funnel-fc">0</span></div><div class="sl-row"><label>Lifecycle visibility</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;funnel&#39;,&#39;lv&#39;,this.value)"><span class="sl-val" id="psv-funnel-lv">0</span></div><div class="pen"><i class="ti ti-ban" aria-hidden="true" style="font-size:12px;flex-shrink:0;margin-top:1px"></i><span>Penalty: Teams optimizing only their own function vs customer journey</span></div></div><div class="pc" style="border-left:3px solid #c05030"><div class="ptop"><div><div class="pname">Product, Customer &amp; Execution Alignment</div><div class="psub">Ensure execution aligns with customer needs and strategic priorities.</div></div><div style="text-align:right;flex-shrink:0;margin-left:12px"><span class="pscore-num" id="psc-prod">0</span><span class="pmax"> / 15</span></div></div><div class="pbar"><div class="pbfill" id="pbf-prod" style="width:0%;background:#c03030"></div></div><div class="ck-list"><label class="ck"><input type="checkbox" onchange="togPC(&#39;prod&#39;,&#39;Customer pain points discussed&#39;,this.checked)"> Customer pain points discussed</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;prod&#39;,&#39;Roadmap priorities reviewed&#39;,this.checked)"> Roadmap priorities reviewed</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;prod&#39;,&#39;Execution feasibility validated&#39;,this.checked)"> Execution feasibility validated</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;prod&#39;,&#39;Dependencies identified&#39;,this.checked)"> Dependencies identified</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;prod&#39;,&#39;Scalability considered&#39;,this.checked)"> Scalability considered</label></div><div class="sl-row"><label>Roadmap alignment</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;prod&#39;,&#39;ra&#39;,this.value)"><span class="sl-val" id="psv-prod-ra">0</span></div><div class="sl-row"><label>Customer feedback</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;prod&#39;,&#39;cf&#39;,this.value)"><span class="sl-val" id="psv-prod-cf">0</span></div><div class="pen"><i class="ti ti-ban" aria-hidden="true" style="font-size:12px;flex-shrink:0;margin-top:1px"></i><span>Penalty: Execution decisions without customer context</span></div></div><div class="pc" style="border-left:3px solid #c04070"><div class="ptop"><div><div class="pname">Go-To-Market &amp; Communication Readiness</div><div class="psub">Ensure initiatives are operationalized effectively.</div></div><div style="text-align:right;flex-shrink:0;margin-left:12px"><span class="pscore-num" id="psc-gtm">0</span><span class="pmax"> / 10</span></div></div><div class="pbar"><div class="pbfill" id="pbf-gtm" style="width:0%;background:#c03030"></div></div><div class="ck-list"><label class="ck"><input type="checkbox" onchange="togPC(&#39;gtm&#39;,&#39;Communication plans defined&#39;,this.checked)"> Communication plans defined</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;gtm&#39;,&#39;Documentation updated&#39;,this.checked)"> Documentation updated</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;gtm&#39;,&#39;Rollout readiness validated&#39;,this.checked)"> Rollout readiness validated</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;gtm&#39;,&#39;Customer-facing teams enabled&#39;,this.checked)"> Customer-facing teams enabled</label></div><div class="sl-row"><label>Launch readiness</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;gtm&#39;,&#39;lr&#39;,this.value)"><span class="sl-val" id="psv-gtm-lr">0</span></div><div class="sl-row"><label>Stakeholder awareness</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;gtm&#39;,&#39;sa&#39;,this.value)"><span class="sl-val" id="psv-gtm-sa">0</span></div><div class="pen"><i class="ti ti-ban" aria-hidden="true" style="font-size:12px;flex-shrink:0;margin-top:1px"></i><span>Penalty: Launches without enablement or comms plan</span></div></div><div class="pc" style="border-left:3px solid #6050c0"><div class="ptop"><div><div class="pname">Competitive Intelligence &amp; Innovation</div><div class="psub">Keep teams externally aware and continuously improving.</div></div><div style="text-align:right;flex-shrink:0;margin-left:12px"><span class="pscore-num" id="psc-intel">0</span><span class="pmax"> / 10</span></div></div><div class="pbar"><div class="pbfill" id="pbf-intel" style="width:0%;background:#c03030"></div></div><div class="ck-list"><label class="ck"><input type="checkbox" onchange="togPC(&#39;intel&#39;,&#39;Competitive insights discussed&#39;,this.checked)"> Competitive insights discussed</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;intel&#39;,&#39;Market changes reviewed&#39;,this.checked)"> Market changes reviewed</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;intel&#39;,&#39;Innovation opportunities identified&#39;,this.checked)"> Innovation opportunities identified</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;intel&#39;,&#39;Action items assigned&#39;,this.checked)"> Action items assigned</label></div><div class="sl-row"><label>Innovation index</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;intel&#39;,&#39;ii&#39;,this.value)"><span class="sl-val" id="psv-intel-ii">0</span></div><div class="sl-row"><label>AI/automation awareness</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;intel&#39;,&#39;aa&#39;,this.value)"><span class="sl-val" id="psv-intel-aa">0</span></div><label class="bns"><input type="checkbox" onchange="togPB(&#39;intel&#39;,&#39;ib&#39;,this.checked)"> +2 for reusable cross-functional solutions<span class="bns-pill">+2</span></label><div class="pen"><i class="ti ti-ban" aria-hidden="true" style="font-size:12px;flex-shrink:0;margin-top:1px"></i><span>Penalty: No market or competitive context shared</span></div></div><div class="pc" style="border-left:3px solid #3a9e50"><div class="ptop"><div><div class="pname">Customer Health &amp; Growth Impact</div><div class="psub">Connect operational work to customer success and growth.</div></div><div style="text-align:right;flex-shrink:0;margin-left:12px"><span class="pscore-num" id="psc-health">0</span><span class="pmax"> / 10</span></div></div><div class="pbar"><div class="pbfill" id="pbf-health" style="width:0%;background:#c03030"></div></div><div class="ck-list"><label class="ck"><input type="checkbox" onchange="togPC(&#39;health&#39;,&#39;Risks identified&#39;,this.checked)"> Risks identified</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;health&#39;,&#39;Expansion opportunities reviewed&#39;,this.checked)"> Expansion opportunities reviewed</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;health&#39;,&#39;Adoption blockers discussed&#39;,this.checked)"> Adoption blockers discussed</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;health&#39;,&#39;Customer outcomes connected to roadmap&#39;,this.checked)"> Customer outcomes connected to roadmap</label></div><div class="sl-row"><label>Health trend</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;health&#39;,&#39;ht&#39;,this.value)"><span class="sl-val" id="psv-health-ht">0</span></div><div class="sl-row"><label>Expansion pipeline</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;health&#39;,&#39;ep&#39;,this.value)"><span class="sl-val" id="psv-health-ep">0</span></div><label class="bns"><input type="checkbox" onchange="togPB(&#39;health&#39;,&#39;hb&#39;,this.checked)"> +2 for live customer health data shown<span class="bns-pill">+2</span></label><div class="pen"><i class="ti ti-ban" aria-hidden="true" style="font-size:12px;flex-shrink:0;margin-top:1px"></i><span>Penalty: No customer health data reviewed</span></div></div><div class="pc" style="border-left:3px solid #1a9080"><div class="ptop"><div><div class="pname">Enablement &amp; Organizational Readiness</div><div class="psub">Ensure teams can scale execution and knowledge.</div></div><div style="text-align:right;flex-shrink:0;margin-left:12px"><span class="pscore-num" id="psc-enable">0</span><span class="pmax"> / 10</span></div></div><div class="pbar"><div class="pbfill" id="pbf-enable" style="width:0%;background:#c03030"></div></div><div class="ck-list"><label class="ck"><input type="checkbox" onchange="togPC(&#39;enable&#39;,&#39;Training plans visible&#39;,this.checked)"> Training plans visible</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;enable&#39;,&#39;Enablement ownership assigned&#39;,this.checked)"> Enablement ownership assigned</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;enable&#39;,&#39;Documentation accessible&#39;,this.checked)"> Documentation accessible</label><label class="ck"><input type="checkbox" onchange="togPC(&#39;enable&#39;,&#39;Teams operationally prepared&#39;,this.checked)"> Teams operationally prepared</label></div><div class="sl-row"><label>Readiness level</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;enable&#39;,&#39;rl&#39;,this.value)"><span class="sl-val" id="psv-enable-rl">0</span></div><div class="sl-row"><label>Knowledge accessibility</label><input type="range" min="0" max="100" value="0" step="5" oninput="updPS(&#39;enable&#39;,&#39;ka&#39;,this.value)"><span class="sl-val" id="psv-enable-ka">0</span></div><div class="pen"><i class="ti ti-ban" aria-hidden="true" style="font-size:12px;flex-shrink:0;margin-top:1px"></i><span>Penalty: No enablement ownership assigned</span></div></div></div>
+</div>
+
+<div class="tc" id="tc-alerts">
+  <div class="alerts-hdr"><i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:18px;color:#e09020"></i>Live meeting alerts</div>
+  <div style="font-size:13px;color:#aaa;margin-bottom:14px;line-height:1.6">Click any alert to expand detailed guidance. Scores update live as you score each pillar.</div>
+  <div id="alertCards"><div class="alert-card aw" onclick="togAlert(&#39;akpi&#39;)"><div class="alert-header"><i class="ti ti-chart-bar alert-icon" aria-hidden="true"></i><div class="alert-msg">No KPI alert — Business Metrics lacks measurable outcomes</div><span class="alert-pill" id="apl-akpi">0 / 15</span><i class="ti ti-chevron-down alert-chev" aria-hidden="true"></i></div><div class="alert-body"><div class="alert-sect-lbl">Why this matters</div><div class="alert-txt">This meeting did not establish clear, measurable KPIs. Every initiative needs a named metric, a baseline, and an owner. Without this, the team executes on activity instead of outcomes.</div><div class="alert-sect-lbl">How to fix it</div><div class="alert-txt">For each initiative discussed, ask: What is the success metric? Who owns it? What is the baseline and target? Document these before the meeting closes.</div><button class="alert-fix-btn" onclick="event.stopPropagation();sendPrompt(&#39;How do I build a strong KPI culture in cross-functional POD meetings?&#39;)"><i class="ti ti-arrow-right" aria-hidden="true"></i>Get detailed guidance ↗</button></div></div><div class="alert-card ad" onclick="togAlert(&#39;asilo&#39;)"><div class="alert-header"><i class="ti ti-alert-circle alert-icon" aria-hidden="true"></i><div class="alert-msg">Silo alert — Cross-Functional Alignment is critically low</div><span class="alert-pill" id="apl-asilo">0 / 15</span><i class="ti ti-chevron-down alert-chev" aria-hidden="true"></i></div><div class="alert-body"><div class="alert-sect-lbl">Why this matters</div><div class="alert-txt">One or more functions are operating independently without coordination. Silo behavior creates duplicate work, misaligned priorities, and customer-facing gaps.</div><div class="alert-sect-lbl">How to fix it</div><div class="alert-txt">Enforce a rule: no decision is final until 3+ functions have weighed in. Use a shared RACI. Open blockers must be resolved collaboratively before the meeting ends.</div><button class="alert-fix-btn" onclick="event.stopPropagation();sendPrompt(&#39;What are the best practices to eliminate silos in cross-functional POD meetings?&#39;)"><i class="ti ti-arrow-right" aria-hidden="true"></i>Get detailed guidance ↗</button></div></div><div class="alert-card aw" onclick="togAlert(&#39;afun&#39;)"><div class="alert-header"><i class="ti ti-funnel alert-icon" aria-hidden="true"></i><div class="alert-msg">Funnel disconnect — full customer lifecycle alignment missing</div><span class="alert-pill" id="apl-afun">0 / 15</span><i class="ti ti-chevron-down alert-chev" aria-hidden="true"></i></div><div class="alert-body"><div class="alert-sect-lbl">Why this matters</div><div class="alert-txt">Teams are optimizing their own stage without considering upstream or downstream impact. This leads to broken handoffs, poor onboarding, and avoidable churn.</div><div class="alert-sect-lbl">How to fix it</div><div class="alert-txt">Map every initiative to a funnel stage. Assign owners at each stage. Require presales and CS to both be present for key decisions.</div><button class="alert-fix-btn" onclick="event.stopPropagation();sendPrompt(&#39;How do we improve full-funnel alignment across the entire customer journey?&#39;)"><i class="ti ti-arrow-right" aria-hidden="true"></i>Get detailed guidance ↗</button></div></div><div class="alert-card aw" onclick="togAlert(&#39;acust&#39;)"><div class="alert-header"><i class="ti ti-user-x alert-icon" aria-hidden="true"></i><div class="alert-msg">Customer disconnect — execution lacks customer context</div><span class="alert-pill" id="apl-acust">0 / 15</span><i class="ti ti-chevron-down alert-chev" aria-hidden="true"></i></div><div class="alert-body"><div class="alert-sect-lbl">Why this matters</div><div class="alert-txt">Execution decisions are being made without grounding them in real customer data, pain points, or feedback. This risks building the wrong things at speed.</div><div class="alert-sect-lbl">How to fix it</div><div class="alert-txt">Begin every execution discussion with a customer data point: a support ticket, NPS comment, churn reason, or adoption metric.</div><button class="alert-fix-btn" onclick="event.stopPropagation();sendPrompt(&#39;How do we reconnect our execution decisions to real customer outcomes?&#39;)"><i class="ti ti-arrow-right" aria-hidden="true"></i>Get detailed guidance ↗</button></div></div><div class="alert-card ai" onclick="togAlert(&#39;ainn&#39;)"><div class="alert-header"><i class="ti ti-robot alert-icon" aria-hidden="true"></i><div class="alert-msg">Innovation gap — AI and automation opportunities not reviewed</div><span class="alert-pill" id="apl-ainn">0 / 10</span><i class="ti ti-chevron-down alert-chev" aria-hidden="true"></i></div><div class="alert-body"><div class="alert-sect-lbl">Why this matters</div><div class="alert-txt">The team is not identifying opportunities to automate manual work or leverage AI to accelerate delivery. Operational debt accumulates without this habit.</div><div class="alert-sect-lbl">How to fix it</div><div class="alert-txt">Reserve 5 minutes every meeting: what repetitive task could be automated? What AI tool could accelerate this workflow? Assign one innovation owner per sprint.</div><button class="alert-fix-btn" onclick="event.stopPropagation();sendPrompt(&#39;What AI and automation opportunities should our POD be reviewing every meeting?&#39;)"><i class="ti ti-arrow-right" aria-hidden="true"></i>Get detailed guidance ↗</button></div></div><div class="alert-card ad" onclick="togAlert(&#39;aown&#39;)"><div class="alert-header"><i class="ti ti-user-question alert-icon" aria-hidden="true"></i><div class="alert-msg">No owner alert — Customer Health &amp; Growth has no accountability</div><span class="alert-pill" id="apl-aown">0 / 10</span><i class="ti ti-chevron-down alert-chev" aria-hidden="true"></i></div><div class="alert-body"><div class="alert-sect-lbl">Why this matters</div><div class="alert-txt">Customer health metrics have no named owner. Without ownership, risks go unmitigated, expansion opportunities are missed, and customers churn without warning.</div><div class="alert-sect-lbl">How to fix it</div><div class="alert-txt">Assign a Customer Health DRI for every account segment. Review a health dashboard at every POD meeting. Escalate red accounts immediately.</div><button class="alert-fix-btn" onclick="event.stopPropagation();sendPrompt(&#39;How do we establish customer health ownership and accountability across the POD?&#39;)"><i class="ti ti-arrow-right" aria-hidden="true"></i>Get detailed guidance ↗</button></div></div><div class="alert-card aw" onclick="togAlert(&#39;aspd&#39;)"><div class="alert-header"><i class="ti ti-bolt alert-icon" aria-hidden="true"></i><div class="alert-msg">Speed alert — execution velocity is dangerously low</div><span class="alert-pill" id="apl-aspd">0 / 10</span><i class="ti ti-chevron-down alert-chev" aria-hidden="true"></i></div><div class="alert-body"><div class="alert-sect-lbl">Why this matters</div><div class="alert-txt">Decisions are not being made with urgency. Items are being deferred, owners are missing, and follow-through is inconsistent.</div><div class="alert-sect-lbl">How to fix it</div><div class="alert-txt">End every meeting with a 3-minute decision log: every decision made, every owner assigned, every timeline committed. If it is not written, it did not happen.</div><button class="alert-fix-btn" onclick="event.stopPropagation();sendPrompt(&#39;How do we improve execution speed and decision velocity in our POD meetings?&#39;)"><i class="ti ti-arrow-right" aria-hidden="true"></i>Get detailed guidance ↗</button></div></div></div>
+</div>
+
+<div class="tc" id="tc-best">
+  <div style="font-size:14px;color:#aaa;margin-bottom:14px;line-height:1.6">Click any best practice pillar to expand its scoring checklist. Each feeds directly into your total score.</div>
+  <div class="bp-grid" id="bpGrid"></div>
+  <div id="bpDetail"></div>
+</div>
+
+<div class="tc" id="tc-whatif">
+  <div class="wi-box">
+    <div class="wi-h"><i class="ti ti-wand" aria-hidden="true" style="color:#7F77DD;font-size:18px"></i>What-If simulator</div>
+    <div class="wi-sub">Drag any pillar to simulate your ideal score. See the delta vs your current baseline and generate a targeted action plan.</div>
+    <div id="wiRows"></div>
+    <div class="wi-result">
+      <div>
+        <div class="wi-big" id="wiTot">0</div>
+        <div class="wi-tlbl" id="wiTlbl">—</div>
+      </div>
+      <div style="text-align:right">
+        <div class="wi-delta neu" id="wiDelta">vs current: —</div>
+        <div style="font-size:12px;color:#ccc;margin-top:3px" id="wiNote">Adjust sliders above</div>
+      </div>
+    </div>
+    <button class="wibtn" onclick="doApply()"><i class="ti ti-arrow-right" aria-hidden="true"></i>Get action plan ↗</button>
+    <button class="wibtn" onclick="doReset()"><i class="ti ti-refresh" aria-hidden="true"></i>Reset to current</button>
+  </div>
+  <div class="wi-cmp-box">
+    <div class="wi-cmp-h">Pillar comparison — current vs simulated</div>
+    <div id="wiCmp"></div>
+  </div>
+</div>
+
+<div class="tc" id="tc-dash">
+  <div class="sec-lbl">POD health overview</div>
+  <div class="dash-grid">
+    <div class="mc"><div class="mc-lbl">Total score</div><div class="mc-val" id="dScore">0</div><div class="mc-sub" id="dTier">Siloed / Misaligned</div></div>
+    <div class="mc"><div class="mc-lbl">Must-haves met</div><div class="mc-val" id="dChecks">0 / 39</div><div class="mc-sub">across all pillars</div></div>
+    <div class="mc"><div class="mc-lbl">Bonus points</div><div class="mc-val" id="dBonus">+0</div><div class="mc-sub">collaborative wins</div></div>
+    <div class="mc"><div class="mc-lbl">Active alerts</div><div class="mc-val" id="dAlerts">7</div><div class="mc-sub">live flags</div></div>
+  </div>
+  <div class="sec-lbl" style="margin-top:1.4rem">Radar — maturity by dimension</div>
+  <div class="radar-wrap"><canvas id="rdrChart" role="img" aria-label="Radar chart of POD scores" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0">Radar chart.</canvas></div>
+  <div class="sec-lbl">Heat map</div>
+  <div class="hm-grid" id="hmGrid"><div class="hm-cell" style="background:#fef0f0;color:#901010"><div class="hm-lbl">Business Metrics</div><div class="hm-sc">0/15</div></div><div class="hm-cell" style="background:#fef0f0;color:#901010"><div class="hm-lbl">Cross-Func</div><div class="hm-sc">0/15</div></div><div class="hm-cell" style="background:#fef0f0;color:#901010"><div class="hm-lbl">Full Funnel</div><div class="hm-sc">0/15</div></div><div class="hm-cell" style="background:#fef0f0;color:#901010"><div class="hm-lbl">Product &amp;</div><div class="hm-sc">0/15</div></div><div class="hm-cell" style="background:#fef0f0;color:#901010"><div class="hm-lbl">GTM Readiness</div><div class="hm-sc">0/10</div></div><div class="hm-cell" style="background:#fef0f0;color:#901010"><div class="hm-lbl">Intel &amp;</div><div class="hm-sc">0/10</div></div><div class="hm-cell" style="background:#fef0f0;color:#901010"><div class="hm-lbl">Customer Health</div><div class="hm-sc">0/10</div></div><div class="hm-cell" style="background:#fef0f0;color:#901010"><div class="hm-lbl">Enablement</div><div class="hm-sc">0/10</div></div><div class="hm-cell" style="background:#fef0f0;color:#901010"><div class="hm-lbl">Speed</div><div class="hm-sc">0/10</div></div></div>
+  <div class="sec-lbl" style="margin-top:1rem">Full funnel alignment</div>
+  <div class="fn-rows" id="fnRows"><div class="fn-row"><div class="fn-lbl">Presales</div><div class="fn-bw"><div class="fn-bf" style="width:0%;background:#c03030"></div></div><div class="fn-pct">0%</div></div><div class="fn-row"><div class="fn-lbl">Sales enablement</div><div class="fn-bw"><div class="fn-bf" style="width:0%;background:#c03030"></div></div><div class="fn-pct">0%</div></div><div class="fn-row"><div class="fn-lbl">Onboarding</div><div class="fn-bw"><div class="fn-bf" style="width:0%;background:#c03030"></div></div><div class="fn-pct">0%</div></div><div class="fn-row"><div class="fn-lbl">Enablement</div><div class="fn-bw"><div class="fn-bf" style="width:0%;background:#c03030"></div></div><div class="fn-pct">0%</div></div><div class="fn-row"><div class="fn-lbl">Adoption</div><div class="fn-bw"><div class="fn-bf" style="width:0%;background:#c03030"></div></div><div class="fn-pct">0%</div></div><div class="fn-row"><div class="fn-lbl">GTM readiness</div><div class="fn-bw"><div class="fn-bf" style="width:0%;background:#c03030"></div></div><div class="fn-pct">0%</div></div><div class="fn-row"><div class="fn-lbl">Customer health</div><div class="fn-bw"><div class="fn-bf" style="width:0%;background:#c03030"></div></div><div class="fn-pct">0%</div></div><div class="fn-row"><div class="fn-lbl">Expansion</div><div class="fn-bw"><div class="fn-bf" style="width:0%;background:#c03030"></div></div><div class="fn-pct">0%</div></div></div>
+</div>
+
+<div class="tc" id="tc-notes">
+  <div class="sec-lbl">Meeting details</div>
+  <div class="notes-box">
+    <div class="notes-lbl"><i class="ti ti-video" aria-hidden="true" style="font-size:15px"></i>Recording link</div>
+    <input class="rec-input" id="recLink" placeholder="Paste recording URL (Zoom, Loom, Google Meet...)">
+  </div>
+  <div class="notes-box">
+    <div class="notes-lbl"><i class="ti ti-notes" aria-hidden="true" style="font-size:15px"></i>Meeting notes</div>
+    <textarea class="notes-ta" id="meetNotes" placeholder="Key decisions, insights, customer signals, strategic context..." rows="7"></textarea>
+  </div>
+  <div class="notes-box">
+    <div class="notes-lbl"><i class="ti ti-list-check" aria-hidden="true" style="font-size:15px"></i>Action items</div>
+    <textarea class="notes-ta" id="actionItems" placeholder="— [Owner: Name] [Due: Date] Action description
+— [Owner: Name] [Due: Date] Action description" rows="6"></textarea>
+  </div>
+  <div class="notes-box">
+    <div class="notes-lbl"><i class="ti ti-flag" aria-hidden="true" style="font-size:15px"></i>Blockers &amp; escalations</div>
+    <textarea class="notes-ta" id="blockers" placeholder="Document blockers, escalations, and unresolved dependencies..." rows="4"></textarea>
+  </div>
+  <button class="save-btn" onclick="saveNotes()"><i class="ti ti-check" aria-hidden="true"></i>Save notes</button>
+  <span class="save-ok" id="saveOk">Saved</span>
+</div>
+
+<div class="tc" id="tc-culture">
+  <div class="oc-section-title"><i class="ti ti-circle-check" aria-hidden="true" style="color:#3a9e50;font-size:22px"></i>Meeting exit checklist</div>
+  <div class="oc-subtitle">Click each outcome as it's confirmed in the meeting. Celebrate when the whole board lights up green.</div>
+  <div class="oc-grid" id="exitGrid"></div>
+  <div class="divider"></div>
+  <div class="oc-section-title"><i class="ti ti-rocket" aria-hidden="true" style="color:#1a60b0;font-size:22px"></i>Cultural Multipliers</div>
+  <div class="oc-subtitle">Behaviors that multiply team performance. Mark each one observed this meeting.</div>
+  <div class="oc-grid" id="multGrid"></div>
+  <div class="culture-score-bar">
+    <div style="font-size:14px;font-weight:700;color:#1a60b0;margin-bottom:3px" id="multScore">0 of 8 multipliers observed</div>
+    <div style="font-size:12px;color:#bbb">High-performing teams score 6 or more consistently</div>
+  </div>
+  <div class="divider"></div>
+  <div class="oc-section-title"><i class="ti ti-ban" aria-hidden="true" style="color:#c03030;font-size:22px"></i>Culture Blockers</div>
+  <div class="oc-subtitle">Behaviors that slow and fragment teams. Flag any observed this meeting — these need a direct conversation.</div>
+  <div class="oc-grid" id="blocGrid"></div>
+  <div class="culture-score-bar">
+    <div style="font-size:14px;font-weight:700;color:#c03030;margin-bottom:3px" id="blocScore">No culture blockers flagged</div>
+    <div style="font-size:12px;color:#bbb">Address any flagged blockers within 48 hours</div>
+  </div>
+  <div id="cultureMsg" style="margin-top:12px;display:none;border-radius:10px;padding:14px 16px;border:1px solid">
+    <div style="font-size:16px;font-weight:700;margin-bottom:4px" id="cultureMsgTitle"></div>
+    <div style="font-size:14px;line-height:1.7" id="cultureMsgBody"></div>
+    <button class="wibtn" style="margin-top:10px" onclick="sendPrompt(document.getElementById(&#39;cMsgQ&#39;).textContent)"><i class="ti ti-arrow-right" aria-hidden="true"></i><span id="cMsgQ" style="display:none"></span>Get team coaching ↗</button>
+  </div>
+</div>
+
+<div class="tc" id="tc-rituals">
+  <div class="sec-lbl">Weekly POD operating rituals</div>
+  <div class="rit-list" id="ritList"><div class="rit-item"><input type="checkbox" id="rit0"><div><div class="rit-t">Strategic alignment review</div><div class="rit-d">Top business priorities, goal alignment, cross-functional blockers, customer escalations, launch readiness</div></div></div><div class="rit-item"><input type="checkbox" id="rit1"><div><div class="rit-t">Execution health check</div><div class="rit-d">Delivery confidence, ownership clarity, dependencies, risks, KPI progress</div></div></div><div class="rit-item"><input type="checkbox" id="rit2"><div><div class="rit-t">Customer &amp; market pulse</div><div class="rit-d">Customer feedback, competitive intelligence, industry changes, community insights, market opportunities</div></div></div><div class="rit-item"><input type="checkbox" id="rit3"><div><div class="rit-t">Launch &amp; adoption review</div><div class="rit-d">Launch readiness, adoption metrics, enablement completion, GTM execution, funnel performance</div></div></div><div class="rit-item"><input type="checkbox" id="rit4"><div><div class="rit-t">Innovation &amp; automation review</div><div class="rit-d">Manual process gaps, AI opportunities, automation candidates, scalability improvements, operational simplification</div></div></div></div>
+</div>
+
+</div>
+</div>
+
+<script src="./Index_files/chart.umd.js"></script>
+<script>
+var members=[];
+function addMem(){var i=document.getElementById('memIn');var v=(i.value||'').trim();if(!v)return;members.push(v);i.value='';renderMems()}
+function removeMem(n){members.splice(n,1);renderMems()}
+function renderMems(){var w=document.getElementById('chipsWrap');var h=members.map(function(m,i){var ini=m.split(' ').map(function(x){return x[0]||''}).slice(0,2).join('').toUpperCase();return'<div class="chip"><div class="chip-av">'+ini+'</div>'+m+'<button class="chip-del" onclick="removeMem('+i+')" aria-label="Remove"><i class="ti ti-x" aria-hidden="true" style="font-size:12px"></i></button></div>'}).join('');w.innerHTML=h+'<div style="display:flex;align-items:center;gap:6px"><input class="add-input" id="memIn" placeholder="Add member..." onkeydown="if(event.key===\'Enter\')addMem()"><button class="add-btn" onclick="addMem()"><i class="ti ti-plus" aria-hidden="true" style="font-size:13px;margin-right:3px"></i>Add</button></div>'}
+
+var PILLARS=[
+  {id:'biz',name:'Business Metrics & Outcome Ownership',short:'Business Metrics',max:15,color:'#378ADD',goal:'Ensure discussions connect to measurable business impact.',checks:['Success metrics defined','Business owner identified','Customer impact articulated','Outcomes prioritized over activities','Goals tied to company priorities'],sliders:[{lbl:'Revenue impact',k:'rv'},{lbl:'Customer impact',k:'ci'}],bonuses:[],pen:'Tactical discussions without measurable outcomes'},
+  {id:'cross',name:'Cross-Functional Alignment & Shared Ownership',short:'Cross-Func',max:15,color:'#1D9E75',goal:'Eliminate silo behavior and improve orchestration.',checks:['Goals documented and visible','Teams aligned on priorities','Shared accountability established','Dependencies discussed openly','Teams understand upstream/downstream impact'],sliders:[{lbl:'Shared goals clarity',k:'sg'},{lbl:'Dependency management',k:'dp'}],bonuses:[{lbl:'+3 if multiple teams solve blockers live',pts:3,k:'cb'}],pen:'One function dominating without shared ownership'},
+  {id:'funnel',name:'Full Funnel Alignment',short:'Full Funnel',max:15,color:'#d07800',goal:'Ensure alignment across the entire customer lifecycle.',checks:['Presales aligned with product direction','Sales messaging aligned with capabilities','Onboarding readiness reviewed','Enablement plans defined','Adoption and expansion opportunities tracked'],sliders:[{lbl:'Funnel coverage',k:'fc'},{lbl:'Lifecycle visibility',k:'lv'}],bonuses:[],pen:'Teams optimizing only their own function vs customer journey'},
+  {id:'prod',name:'Product, Customer & Execution Alignment',short:'Product & Exec',max:15,color:'#c05030',goal:'Ensure execution aligns with customer needs and strategic priorities.',checks:['Customer pain points discussed','Roadmap priorities reviewed','Execution feasibility validated','Dependencies identified','Scalability considered'],sliders:[{lbl:'Roadmap alignment',k:'ra'},{lbl:'Customer feedback',k:'cf'}],bonuses:[],pen:'Execution decisions without customer context'},
+  {id:'gtm',name:'Go-To-Market & Communication Readiness',short:'GTM Readiness',max:10,color:'#c04070',goal:'Ensure initiatives are operationalized effectively.',checks:['Communication plans defined','Documentation updated','Rollout readiness validated','Customer-facing teams enabled'],sliders:[{lbl:'Launch readiness',k:'lr'},{lbl:'Stakeholder awareness',k:'sa'}],bonuses:[],pen:'Launches without enablement or comms plan'},
+  {id:'intel',name:'Competitive Intelligence & Innovation',short:'Intel & Innovation',max:10,color:'#6050c0',goal:'Keep teams externally aware and continuously improving.',checks:['Competitive insights discussed','Market changes reviewed','Innovation opportunities identified','Action items assigned'],sliders:[{lbl:'Innovation index',k:'ii'},{lbl:'AI/automation awareness',k:'aa'}],bonuses:[{lbl:'+2 for reusable cross-functional solutions',pts:2,k:'ib'}],pen:'No market or competitive context shared'},
+  {id:'health',name:'Customer Health & Growth Impact',short:'Customer Health',max:10,color:'#3a9e50',goal:'Connect operational work to customer success and growth.',checks:['Risks identified','Expansion opportunities reviewed','Adoption blockers discussed','Customer outcomes connected to roadmap'],sliders:[{lbl:'Health trend',k:'ht'},{lbl:'Expansion pipeline',k:'ep'}],bonuses:[{lbl:'+2 for live customer health data shown',pts:2,k:'hb'}],pen:'No customer health data reviewed'},
+  {id:'enable',name:'Enablement & Organizational Readiness',short:'Enablement',max:10,color:'#1a9080',goal:'Ensure teams can scale execution and knowledge.',checks:['Training plans visible','Enablement ownership assigned','Documentation accessible','Teams operationally prepared'],sliders:[{lbl:'Readiness level',k:'rl'},{lbl:'Knowledge accessibility',k:'ka'}],bonuses:[],pen:'No enablement ownership assigned'}
+];
+var BPS=[
+  {id:'bkpi',name:'KPI Alignment',icon:'ti-chart-bar',ac:'#1a60b0',ar:'26,96,176',max:15,goal:'Every initiative must have a measurable outcome and a named owner.',checks:['Revenue or customer metric defined','Owner identified for each KPI','Progress reviewed vs baseline','Outcomes tied to company priorities','No activity-only discussions'],sliders:[{lbl:'Metric clarity',k:'bkc'},{lbl:'Outcome linkage',k:'bko'}],bonuses:[{lbl:'+2 if live KPI dashboard shown',pts:2,k:'bkb'}],pen:'Tactical discussions without measurable business outcomes'},
+  {id:'bsilo',name:'Silo Prevention',icon:'ti-arrows-cross',ac:'#1a8060',ar:'26,128,96',max:15,goal:'All functions collaborate; no team dominates alone.',checks:['3+ functions actively participated','Blockers surfaced cross-functionally','Shared ownership documented','No single team >60% of discussion','Dependencies resolved collaboratively'],sliders:[{lbl:'Cross-team sync',k:'bsc'},{lbl:'Collaborative decisions',k:'bcd'}],bonuses:[{lbl:'+3 if teams solve blockers live together',pts:3,k:'bsb'}],pen:'One function dominating the agenda'},
+  {id:'bfun',name:'Funnel Alignment',icon:'ti-funnel',ac:'#c07800',ar:'192,120,0',max:15,goal:'Every discussion connects to the full customer journey.',checks:['Presales to retention lifecycle reviewed','Stage handoffs discussed','No stage optimized in isolation','GTM and onboarding both represented','Expansion opportunities identified'],sliders:[{lbl:'Lifecycle coverage',k:'blc'},{lbl:'Stage handoff clarity',k:'bsh'}],bonuses:[],pen:'Teams optimizing only their own function'},
+  {id:'bcust',name:'Customer Disconnect',icon:'ti-user-x',ac:'#c04030',ar:'192,64,48',max:15,goal:'Execution must always connect to customer reality.',checks:['Customer pain points surfaced','Feedback from real accounts used','Adoption blockers discussed','Satisfaction indicators reviewed','Customer outcomes tied to roadmap'],sliders:[{lbl:'Customer context depth',k:'bcc'},{lbl:'Feedback loop quality',k:'bfl'}],bonuses:[{lbl:'+2 for live customer health data',pts:2,k:'bcb'}],pen:'Decisions made without referencing customer data'},
+  {id:'binn',name:'Innovation & AI',icon:'ti-robot',ac:'#5040b0',ar:'80,64,176',max:10,goal:'Every meeting identifies automation or AI opportunities.',checks:['Manual process gaps identified','AI/automation candidate named','Competitive or market shift discussed','Reusable solution proposed'],sliders:[{lbl:'Innovation mindset',k:'bim'},{lbl:'AI opportunity depth',k:'bad'}],bonuses:[{lbl:'+2 for reusable cross-functional solutions',pts:2,k:'bib'}],pen:'No external awareness or innovation discussion'},
+  {id:'bvel',name:'Execution Velocity',icon:'ti-bolt',ac:'#b03060',ar:'176,48,96',max:10,goal:'Speed and decisiveness define team culture.',checks:['All items reached a decision','Owners assigned before close','No item deferred without a date','Follow-up cadence confirmed'],sliders:[{lbl:'Decision velocity',k:'bvd'},{lbl:'Owner clarity',k:'bvo'}],bonuses:[{lbl:'+2 if all items resolved in session',pts:2,k:'bvb'}],pen:'Unresolved items or missing owners at end'}
+];
+var ALERTS_DEF=[
+  {id:'akpi',icon:'ti-chart-bar',cls:'aw',msg:'No KPI alert — Business Metrics lacks measurable outcomes',pid:'biz',max:15,why:'This meeting did not establish clear, measurable KPIs. Every initiative needs a named metric, a baseline, and an owner. Without this, the team executes on activity instead of outcomes.',fix:'For each initiative discussed, ask: What is the success metric? Who owns it? What is the baseline and target? Document these before the meeting closes.',q:'How do I build a strong KPI culture in cross-functional POD meetings?'},
+  {id:'asilo',icon:'ti-alert-circle',cls:'ad',msg:'Silo alert — Cross-Functional Alignment is critically low',pid:'cross',max:15,why:'One or more functions are operating independently without coordination. Silo behavior creates duplicate work, misaligned priorities, and customer-facing gaps.',fix:'Enforce a rule: no decision is final until 3+ functions have weighed in. Use a shared RACI. Open blockers must be resolved collaboratively before the meeting ends.',q:'What are the best practices to eliminate silos in cross-functional POD meetings?'},
+  {id:'afun',icon:'ti-funnel',cls:'aw',msg:'Funnel disconnect — full customer lifecycle alignment missing',pid:'funnel',max:15,why:'Teams are optimizing their own stage without considering upstream or downstream impact. This leads to broken handoffs, poor onboarding, and avoidable churn.',fix:'Map every initiative to a funnel stage. Assign owners at each stage. Require presales and CS to both be present for key decisions.',q:'How do we improve full-funnel alignment across the entire customer journey?'},
+  {id:'acust',icon:'ti-user-x',cls:'aw',msg:'Customer disconnect — execution lacks customer context',pid:'prod',max:15,why:'Execution decisions are being made without grounding them in real customer data, pain points, or feedback. This risks building the wrong things at speed.',fix:'Begin every execution discussion with a customer data point: a support ticket, NPS comment, churn reason, or adoption metric.',q:'How do we reconnect our execution decisions to real customer outcomes?'},
+  {id:'ainn',icon:'ti-robot',cls:'ai',msg:'Innovation gap — AI and automation opportunities not reviewed',pid:'intel',max:10,why:'The team is not identifying opportunities to automate manual work or leverage AI to accelerate delivery. Operational debt accumulates without this habit.',fix:'Reserve 5 minutes every meeting: what repetitive task could be automated? What AI tool could accelerate this workflow? Assign one innovation owner per sprint.',q:'What AI and automation opportunities should our POD be reviewing every meeting?'},
+  {id:'aown',icon:'ti-user-question',cls:'ad',msg:'No owner alert — Customer Health & Growth has no accountability',pid:'health',max:10,why:'Customer health metrics have no named owner. Without ownership, risks go unmitigated, expansion opportunities are missed, and customers churn without warning.',fix:'Assign a Customer Health DRI for every account segment. Review a health dashboard at every POD meeting. Escalate red accounts immediately.',q:'How do we establish customer health ownership and accountability across the POD?'},
+  {id:'aspd',icon:'ti-bolt',cls:'aw',msg:'Speed alert — execution velocity is dangerously low',pid:'speed',max:10,why:'Decisions are not being made with urgency. Items are being deferred, owners are missing, and follow-through is inconsistent.',fix:'End every meeting with a 3-minute decision log: every decision made, every owner assigned, every timeline committed. If it is not written, it did not happen.',q:'How do we improve execution speed and decision velocity in our POD meetings?'}
+];
+var EXIT_ITEMS=[{icon:'ti-target',lbl:'Clear priorities',sub:'Top 3 known by all'},{icon:'ti-user-check',lbl:'Clear ownership',sub:'Every item has an owner'},{icon:'ti-users',lbl:'Shared goals',sub:'Aligned across functions'},{icon:'ti-chart-line',lbl:'Measurable outcomes',sub:'KPIs confirmed'},{icon:'ti-funnel',lbl:'Funnel alignment',sub:'All stages covered'},{icon:'ti-calendar',lbl:'Clear timelines',sub:'Dates committed'},{icon:'ti-brain',lbl:'Shared context',sub:'Everyone on same page'},{icon:'ti-rocket',lbl:'Faster execution',sub:'Blockers cleared'},{icon:'ti-heart',lbl:'Customer focus',sub:'Grounded in data'},{icon:'ti-shield-check',lbl:'Operational confidence',sub:'Team ready to execute'}];
+var MULT_ITEMS=[{icon:'ti-users',lbl:'Shared ownership',sub:'We own problems together'},{icon:'ti-sitemap',lbl:'Systems thinking',sub:'Sees upstream + downstream'},{icon:'ti-heart',lbl:'Customer obsession',sub:'Decisions start with customer'},{icon:'ti-crosshair',lbl:'Strategic clarity',sub:'Purpose before activity'},{icon:'ti-bolt',lbl:'Fast decision-making',sub:'Decides with incomplete info'},{icon:'ti-shield',lbl:'Accountability',sub:'Owns outcomes not just tasks'},{icon:'ti-arrows-cross',lbl:'Cross-func collaboration',sub:'Functions solve together'},{icon:'ti-bulb',lbl:'Innovation mindset',sub:'Asks what if we automated this'}];
+var BLOC_ITEMS=[{icon:'ti-building-community',lbl:'Functional silos',sub:'Team only sees their lane'},{icon:'ti-list-check',lbl:'Tactical-only meetings',sub:'No strategic outcome'},{icon:'ti-chart-bar',lbl:'No measurable outcomes',sub:'Activity without metrics'},{icon:'ti-user-question',lbl:'Lack of ownership',sub:'No one owns the outcome'},{icon:'ti-flame',lbl:'Reactive firefighting',sub:'Urgent beats important'},{icon:'ti-arrows-diff',lbl:'Misaligned priorities',sub:'Teams pulling different ways'},{icon:'ti-route-off',lbl:'Poor journey alignment',sub:'Funnel stages disconnected'},{icon:'ti-circle-x',lbl:'Unresolved blockers',sub:'Carries forward every week'}];
+
+var S={speed:{pts:0,lbl:'Not rated',checks:{}},pillars:{},bp:{},exit:{},mult:{},bloc:{}};
+['Blockers resolved in-meeting','All owners assigned','Timelines committed on call'].forEach(function(c){S.speed.checks[c]=false});
+PILLARS.forEach(function(p){S.pillars[p.id]={checks:{},sliders:{},bonuses:{}};p.checks.forEach(function(c){S.pillars[p.id].checks[c]=false});p.sliders.forEach(function(sl){S.pillars[p.id].sliders[sl.k]=0});p.bonuses.forEach(function(b){S.pillars[p.id].bonuses[b.k]=false})});
+BPS.forEach(function(b){S.bp[b.id]={checks:{},sliders:{},bonuses:{}};b.checks.forEach(function(c){S.bp[b.id].checks[c]=false});b.sliders.forEach(function(sl){S.bp[b.id].sliders[sl.k]=0});b.bonuses.forEach(function(bn){S.bp[b.id].bonuses[bn.k]=false})});
+EXIT_ITEMS.forEach(function(e){S.exit[e.lbl]=false});
+MULT_ITEMS.forEach(function(m){S.mult[m.lbl]=false});
+BLOC_ITEMS.forEach(function(b){S.bloc[b.lbl]=false});
+
+var openBp=null,openAlerts={},radarInst=null;
+function calcP(p){var st=S.pillars[p.id];var ck=Object.values(st.checks).filter(Boolean).length/p.checks.length;var sl=p.sliders.length?p.sliders.map(function(s){return st.sliders[s.k]||0}).reduce(function(a,b){return a+b},0)/p.sliders.length/100:ck;var bn=0;p.bonuses.forEach(function(b){if(st.bonuses[b.k])bn+=b.pts});return Math.min(p.max+bn,Math.round((ck*.6+sl*.4)*p.max+bn))}
+function calcBp(b){var st=S.bp[b.id];var ck=Object.values(st.checks).filter(Boolean).length/b.checks.length;var sl=b.sliders.length?b.sliders.map(function(s){return st.sliders[s.k]||0}).reduce(function(a,b){return a+b},0)/b.sliders.length/100:ck;var bn=0;b.bonuses.forEach(function(bn2){if(st.bonuses[bn2.k])bn+=bn2.pts});return Math.min(b.max+bn,Math.round((ck*.6+sl*.4)*b.max+bn))}
+function calcTotal(){var t=S.speed.pts;PILLARS.forEach(function(p){t+=calcP(p)});return Math.min(100,t)}
+function tier(s){if(s>=90)return{lbl:'High Performance Strategic POD',bg:'#f0faf0',col:'#2a8040',border:'#a0d8a0'};if(s>=75)return{lbl:'Strong Operational Alignment',bg:'#f0f6ff',col:'#1a5090',border:'#a0c8f0'};if(s>=60)return{lbl:'Tactical / Reactive',bg:'#fff8e6',col:'#906000',border:'#f0d080'};return{lbl:'Siloed / Misaligned',bg:'#fff5f5',col:'#901010',border:'#f0a0a0'}}
+function pc2col(p){return p>=75?'#3a9e50':p>=50?'#c07800':'#c03030'}
+
+function setSpd(pts,lbl){S.speed.pts=pts;S.speed.lbl=lbl;document.getElementById('sPts').textContent=pts;document.getElementById('sLbl').textContent=lbl;var off=150.8-(150.8*pts/10);var f=document.getElementById('dialFill');f.style.strokeDashoffset=off;f.style.stroke=pts>=7?'#3a9e50':pts>=4?'#c07800':pts===0?'#e8e6e0':'#c03030';document.querySelectorAll('.stbtn').forEach(function(b){b.classList.toggle('on',b.textContent.trim()===lbl)});rerender()}
+function buildSpdCks(){var el=document.getElementById('spdCks');if(!el)return;el.innerHTML=Object.keys(S.speed.checks).map(function(c){return'<label class="ck'+(S.speed.checks[c]?' on':'')+'"><input type="checkbox"'+(S.speed.checks[c]?' checked':'')+' onchange="togSC(\''+c.replace(/'/g,"\\'")+'\',this.checked)"> '+c+'</label>'}).join('')}
+function togSC(c,v){S.speed.checks[c]=v;buildSpdCks();rerender()}
+function buildPillars(){var el=document.getElementById('pgrid');if(!el)return;el.innerHTML=PILLARS.map(function(p){var sc=calcP(p),pct=Math.round(sc/p.max*100);var chk=p.checks.map(function(c){return'<label class="ck'+(S.pillars[p.id].checks[c]?' on':'')+'"><input type="checkbox"'+(S.pillars[p.id].checks[c]?' checked':'')+' onchange="togPC(\''+p.id+'\',\''+c.replace(/'/g,"\\'")+'\',this.checked)"> '+c+'</label>'}).join('');var sld=p.sliders.map(function(sl){var v=S.pillars[p.id].sliders[sl.k]||0;return'<div class="sl-row"><label>'+sl.lbl+'</label><input type="range" min="0" max="100" value="'+v+'" step="5" oninput="updPS(\''+p.id+'\',\''+sl.k+'\',this.value)"><span class="sl-val" id="psv-'+p.id+'-'+sl.k+'">'+v+'</span></div>'}).join('');var bns=p.bonuses.map(function(b){return'<label class="bns"><input type="checkbox"'+(S.pillars[p.id].bonuses[b.k]?' checked':'')+' onchange="togPB(\''+p.id+'\',\''+b.k+'\',this.checked)"> '+b.lbl+'<span class="bns-pill">+'+b.pts+'</span></label>'}).join('');return'<div class="pc" style="border-left:3px solid '+p.color+'"><div class="ptop"><div><div class="pname">'+p.name+'</div><div class="psub">'+p.goal+'</div></div><div style="text-align:right;flex-shrink:0;margin-left:12px"><span class="pscore-num" id="psc-'+p.id+'">'+sc+'</span><span class="pmax"> / '+p.max+'</span></div></div><div class="pbar"><div class="pbfill" id="pbf-'+p.id+'" style="width:'+pct+'%;background:'+pc2col(pct)+'"></div></div><div class="ck-list">'+chk+'</div>'+sld+bns+'<div class="pen"><i class="ti ti-ban" aria-hidden="true" style="font-size:12px;flex-shrink:0;margin-top:1px"></i><span>Penalty: '+p.pen+'</span></div></div>'}).join('')}
+function togPC(id,c,v){S.pillars[id].checks[c]=v;buildPillars();rerender()}
+function updPS(id,k,v){S.pillars[id].sliders[k]=parseInt(v);var e=document.getElementById('psv-'+id+'-'+k);if(e)e.textContent=v;rerender()}
+function togPB(id,k,v){S.pillars[id].bonuses[k]=v;buildPillars();rerender()}
+function buildAlertCards(){var el=document.getElementById('alertCards');if(!el)return;el.innerHTML=ALERTS_DEF.map(function(a){var sc=a.pid==='speed'?S.speed.pts:calcP(PILLARS.find(function(p){return p.id===a.pid}));var isOpen=!!openAlerts[a.id];return'<div class="alert-card '+a.cls+(isOpen?' open':'')+'" onclick="togAlert(\''+a.id+'\')"><div class="alert-header"><i class="ti '+a.icon+' alert-icon" aria-hidden="true"></i><div class="alert-msg">'+a.msg+'</div><span class="alert-pill" id="apl-'+a.id+'">'+sc+' / '+a.max+'</span><i class="ti ti-chevron-down alert-chev" aria-hidden="true"></i></div><div class="alert-body"><div class="alert-sect-lbl">Why this matters</div><div class="alert-txt">'+a.why+'</div><div class="alert-sect-lbl">How to fix it</div><div class="alert-txt">'+a.fix+'</div><button class="alert-fix-btn" onclick="event.stopPropagation();sendPrompt(\''+a.q+'\')"><i class="ti ti-arrow-right" aria-hidden="true"></i>Get detailed guidance ↗</button></div></div>'}).join('')}
+function togAlert(id){openAlerts[id]=!openAlerts[id];buildAlertCards()}
+function buildBpGrid(){var el=document.getElementById('bpGrid');if(!el)return;el.innerHTML=BPS.map(function(b){var sc=calcBp(b),pct=Math.round(sc/b.max*100);var C=2*Math.PI*10,off=C-(C*pct/100);return'<div class="bpc'+(openBp===b.id?' active':sc>0?' scored':'')+'" style="--ac:'+b.ac+';--ar:'+b.ar+'" onclick="togBp(\''+b.id+'\')"><svg class="ring" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" style="stroke:#e8e6e0;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:0"/><circle cx="13" cy="13" r="10" style="fill:none;stroke:'+b.ac+';stroke-width:2.5;stroke-linecap:round;stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off.toFixed(1)+';transform:rotate(-90deg);transform-origin:13px 13px"/></svg><i class="ti '+b.icon+' bpc-icon" aria-hidden="true"></i><div class="bpc-lbl">'+b.name+'</div><div><span class="bpc-pts">'+sc+'</span><span class="bpc-max"> / '+b.max+'</span></div></div>'}).join('')}
+function togBp(id){openBp=(openBp===id?null:id);buildBpGrid();buildBpDetail()}
+function buildBpDetail(){var el=document.getElementById('bpDetail');if(!el)return;if(!openBp){el.innerHTML='';return}var b=BPS.find(function(x){return x.id===openBp});var st=S.bp[b.id];var chk=b.checks.map(function(c){return'<label class="ck'+(st.checks[c]?' on':'')+'"><input type="checkbox"'+(st.checks[c]?' checked':'')+' onchange="togBC(\''+b.id+'\',\''+c.replace(/'/g,"\\'")+'\',this.checked)"> '+c+'</label>'}).join('');var sld=b.sliders.map(function(sl){var v=st.sliders[sl.k]||0;return'<div class="sl-row"><label>'+sl.lbl+'</label><input type="range" min="0" max="100" value="'+v+'" step="5" oninput="updBS(\''+b.id+'\',\''+sl.k+'\',this.value)"><span class="sl-val" id="bsv-'+b.id+'-'+sl.k+'">'+v+'</span></div>'}).join('');var bns=b.bonuses.map(function(bn){return'<label class="bns"><input type="checkbox"'+(st.bonuses[bn.k]?' checked':'')+' onchange="togBB(\''+b.id+'\',\''+bn.k+'\',this.checked)"> '+bn.lbl+'<span class="bns-pill">+'+bn.pts+'</span></label>'}).join('');el.innerHTML='<div class="bpd open" style="border-left:3px solid '+b.ac+';border-color:'+b.ac+'44"><div class="bpd-hdr"><div class="bpd-title"><i class="ti '+b.icon+'" aria-hidden="true" style="color:'+b.ac+'"></i>'+b.name+'</div><button class="bpd-close" onclick="togBp(\''+b.id+'\')"><i class="ti ti-x" aria-hidden="true"></i></button></div><div style="font-size:13px;color:#aaa;margin-bottom:10px;line-height:1.6">'+b.goal+'</div><div class="sub-lbl">Must-haves</div><div class="ck-list">'+chk+'</div><div class="sub-lbl">Score signals</div>'+sld+bns+'<div class="pen"><i class="ti ti-ban" aria-hidden="true" style="font-size:12px;flex-shrink:0;margin-top:1px"></i><span>Penalty: '+b.pen+'</span></div></div>'}
+function togBC(id,c,v){S.bp[id].checks[c]=v;buildBpGrid();buildBpDetail();rerender()}
+function updBS(id,k,v){S.bp[id].sliders[k]=parseInt(v);var e=document.getElementById('bsv-'+id+'-'+k);if(e)e.textContent=v;buildBpGrid();rerender()}
+function togBB(id,k,v){S.bp[id].bonuses[k]=v;buildBpGrid();buildBpDetail();rerender()}
+function buildWhatIf(){var el=document.getElementById('wiRows');if(!el||el.children.length)return;var r='<div class="wi-row"><div class="wi-lbl">Speed & Urgency</div><input type="range" class="wi-sl" id="wi-speed" min="0" max="10" value="'+S.speed.pts+'" step="1" oninput="updWi()"><span class="wi-v" id="wiv-speed">'+S.speed.pts+'</span></div>';PILLARS.forEach(function(p){var cur=calcP(p);r+='<div class="wi-row"><div class="wi-lbl">'+p.short+'</div><input type="range" class="wi-sl" id="wi-'+p.id+'" min="0" max="'+p.max+'" value="'+cur+'" step="1" oninput="updWi()"><span class="wi-v" id="wiv-'+p.id+'">'+cur+'</span></div>'});el.innerHTML=r;updWi()}
+function updWi(){var t=parseInt(document.getElementById('wi-speed').value)||0;document.getElementById('wiv-speed').textContent=t;PILLARS.forEach(function(p){var v=parseInt(document.getElementById('wi-'+p.id).value)||0;document.getElementById('wiv-'+p.id).textContent=v;t+=v});t=Math.min(100,t);var cur=calcTotal(),diff=t-cur,tr=tier(t);document.getElementById('wiTot').textContent=t;document.getElementById('wiTlbl').textContent=tr.lbl;var d=document.getElementById('wiDelta');d.textContent='vs current: '+(diff>0?'+':'')+diff;d.className='wi-delta '+(diff>0?'pos':diff<0?'neg':'neu');document.getElementById('wiNote').textContent=diff>0?'Improvement scenario':diff<0?'Decline scenario':'No change';buildWiCmp()}
+function buildWiCmp(){var el=document.getElementById('wiCmp');if(!el)return;var rows='';var sw=parseInt(document.getElementById('wi-speed').value)||0,sc2=S.speed.pts,sd=sw-sc2;rows+='<div class="wi-row2"><div class="wi-rl">Speed & Urgency</div><div class="wi-bars"><div class="wi-bc" style="width:'+Math.round(sc2/10*100)+'%;background:#c07800"></div><div class="wi-bn" style="width:'+Math.round(sw/10*100)+'%;background:#c07800"></div></div><div class="wi-rv">'+sw+'</div><div class="wi-rd" style="color:'+(sd>0?'#3a9e50':sd<0?'#c03030':'#ccc')+'">'+(sd===0?'—':(sd>0?'+':'')+sd)+'</div></div>';PILLARS.forEach(function(p){var cur=calcP(p),wi=parseInt(document.getElementById('wi-'+p.id).value)||cur,d=wi-cur,cp=Math.round(cur/p.max*100),wp=Math.round(wi/p.max*100);rows+='<div class="wi-row2"><div class="wi-rl">'+p.short+'</div><div class="wi-bars"><div class="wi-bc" style="width:'+cp+'%;background:'+p.color+'"></div><div class="wi-bn" style="width:'+wp+'%;background:'+p.color+'"></div></div><div class="wi-rv">'+wi+'</div><div class="wi-rd" style="color:'+(d>0?'#3a9e50':d<0?'#c03030':'#ccc')+'">'+(d===0?'—':(d>0?'+':'')+d)+'</div></div>'});el.innerHTML=rows}
+function doApply(){sendPrompt('My What-If POD scenario projects '+document.getElementById('wiTot').textContent+'/100 ('+document.getElementById('wiTlbl').textContent+'). Give me a specific prioritized action plan for each pillar to achieve this score improvement.')}
+function doReset(){var se=document.getElementById('wi-speed');if(se)se.value=S.speed.pts;PILLARS.forEach(function(p){var e=document.getElementById('wi-'+p.id);if(e)e.value=calcP(p)});updWi()}
+function saveNotes(){var c=document.getElementById('saveOk');c.style.opacity='1';setTimeout(function(){c.style.opacity='0'},2500)}
+function buildCulture(){
+  var eg=document.getElementById('exitGrid');
+  if(eg&&!eg.children.length)eg.innerHTML=EXIT_ITEMS.map(function(e){return'<div class="oc-exit'+(S.exit[e.lbl]?' on':'')+'" onclick="togExit(\''+e.lbl.replace(/'/g,"\\'")+'\',this)"><i class="ti '+e.icon+' oc-exit-icon" aria-hidden="true"></i><div class="oc-exit-lbl">'+e.lbl+'</div><div class="oc-exit-check">'+(S.exit[e.lbl]?'Confirmed':'Tap to confirm')+'</div></div>'}).join('');
+  var mg=document.getElementById('multGrid');
+  if(mg&&!mg.children.length)mg.innerHTML=MULT_ITEMS.map(function(m){return'<div class="mult-card'+(S.mult[m.lbl]?' on':'')+'" onclick="togMult(\''+m.lbl.replace(/'/g,"\\'")+'\',this)"><i class="ti '+m.icon+' mc-icon" aria-hidden="true"></i><div><div class="mult-card-txt">'+m.lbl+'</div><div class="mult-card-sub">'+m.sub+'</div></div></div>'}).join('');
+  var bg2=document.getElementById('blocGrid');
+  if(bg2&&!bg2.children.length)bg2.innerHTML=BLOC_ITEMS.map(function(b){return'<div class="bloc-card'+(S.bloc[b.lbl]?' on':'')+'" onclick="togBloc(\''+b.lbl.replace(/'/g,"\\'")+'\',this)"><i class="ti '+b.icon+' bc-icon" aria-hidden="true"></i><div><div class="bloc-card-txt">'+b.lbl+'</div><div class="bloc-card-sub">'+b.sub+'</div></div></div>'}).join('');
+  updCulture();
+}
+function togExit(lbl,el){S.exit[lbl]=!S.exit[lbl];el.classList.toggle('on',S.exit[lbl]);el.querySelector('.oc-exit-check').textContent=S.exit[lbl]?'Confirmed':'Tap to confirm';updCulture()}
+function togMult(lbl,el){S.mult[lbl]=!S.mult[lbl];el.classList.toggle('on',S.mult[lbl]);updCulture()}
+function togBloc(lbl,el){S.bloc[lbl]=!S.bloc[lbl];el.classList.toggle('on',S.bloc[lbl]);updCulture()}
+function updCulture(){
+  var mc=Object.values(S.mult).filter(Boolean).length,bc=Object.values(S.bloc).filter(Boolean).length,ec=Object.values(S.exit).filter(Boolean).length;
+  var ms=document.getElementById('multScore');if(ms)ms.textContent=mc+' of '+MULT_ITEMS.length+' multipliers observed this meeting';
+  var bs=document.getElementById('blocScore');if(bs)bs.textContent=bc===0?'No culture blockers flagged — great meeting!':bc+' culture blocker'+(bc>1?'s':'')+' flagged — address within 48 hours';
+  var msg=document.getElementById('cultureMsg');if(!msg)return;
+  if(ec===EXIT_ITEMS.length&&mc>=6&&bc===0){
+    msg.style.display='block';msg.style.background='#f0faf0';msg.style.borderColor='#a0d8a0';
+    document.getElementById('cultureMsgTitle').style.color='#2a7030';document.getElementById('cultureMsgTitle').textContent='Outstanding POD meeting!';
+    document.getElementById('cultureMsgBody').style.color='#3a8040';document.getElementById('cultureMsgBody').textContent='All '+ec+' exit outcomes confirmed, '+mc+' cultural multipliers active, zero culture blockers. Document this as a template for future PODs.';
+    document.getElementById('cMsgQ').textContent='Our POD just scored perfectly on all exit outcomes and cultural multipliers. How do we sustain this level of performance?';
+  } else if(bc>=3){
+    msg.style.display='block';msg.style.background='#fff5f5';msg.style.borderColor='#f0a0a0';
+    document.getElementById('cultureMsgTitle').style.color='#901010';document.getElementById('cultureMsgTitle').textContent=bc+' culture blockers need immediate attention';
+    document.getElementById('cultureMsgBody').style.color='#a02020';document.getElementById('cultureMsgBody').textContent='Multiple culture blockers flagged. Left unaddressed, these patterns compound into systemic dysfunction. Schedule a culture conversation within 48 hours.';
+    document.getElementById('cMsgQ').textContent='We flagged '+bc+' culture blockers in our POD meeting. How do we address these directly without creating defensiveness?';
+  } else {msg.style.display='none'}
+}
+function rerender(){
+  var tot=calcTotal(),tr=tier(tot);
+  document.getElementById('bigScore').textContent=tot;
+  var tb=document.getElementById('tierBadge');tb.textContent=tr.lbl;tb.style.background=tr.bg;tb.style.color=tr.col;tb.style.border='1px solid '+tr.border;
+  var tc2=Object.keys(S.speed.checks).length,mc=Object.values(S.speed.checks).filter(Boolean).length,bp=0;
+  PILLARS.forEach(function(p){tc2+=p.checks.length;mc+=Object.values(S.pillars[p.id].checks).filter(Boolean).length;p.bonuses.forEach(function(b){if(S.pillars[p.id].bonuses[b.k])bp+=b.pts});var sc=calcP(p),pct=Math.round(sc/p.max*100);var pe=document.getElementById('psc-'+p.id);if(pe)pe.textContent=sc;var fe=document.getElementById('pbf-'+p.id);if(fe){fe.style.width=pct+'%';fe.style.background=pc2col(pct)}});
+  document.getElementById('dScore').textContent=tot;document.getElementById('dTier').textContent=tr.lbl;document.getElementById('dChecks').textContent=mc+' / '+tc2;document.getElementById('dBonus').textContent='+'+bp;
+  var na=0;ALERTS_DEF.forEach(function(a){var sc=a.pid==='speed'?S.speed.pts:calcP(PILLARS.find(function(p){return p.id===a.pid}));if(a.pid==='speed'?sc<4:sc<(a.max/3))na++;var pl=document.getElementById('apl-'+a.id);if(pl)pl.textContent=sc+' / '+a.max});
+  document.getElementById('dAlerts').textContent=na;
+  var rdata=PILLARS.map(function(p){return Math.round(calcP(p)/p.max*100)});rdata.push(Math.round(S.speed.pts/10*100));
+  var rlbls=PILLARS.map(function(p){return p.short});rlbls.push('Speed');
+  if(!radarInst){radarInst=new Chart(document.getElementById('rdrChart'),{type:'radar',data:{labels:rlbls,datasets:[{label:'Score %',data:rdata,backgroundColor:'rgba(55,138,221,0.1)',borderColor:'#378ADD',borderWidth:2,pointBackgroundColor:'#378ADD',pointRadius:3}]},options:{responsive:true,maintainAspectRatio:true,scales:{r:{min:0,max:100,ticks:{display:false},pointLabels:{color:'#aaa',font:{size:9,family:'Inter,sans-serif',weight:'600'}},grid:{color:'rgba(0,0,0,0.06)'},angleLines:{color:'rgba(0,0,0,0.06)'}}},plugins:{legend:{display:false}}}})}else{radarInst.data.labels=rlbls;radarInst.data.datasets[0].data=rdata;radarInst.update('none')}
+  var hm=document.getElementById('hmGrid');if(hm){hm.innerHTML=PILLARS.map(function(p){var sc=calcP(p),pct=sc/p.max*100;var bg=pct>=75?'#e8f8e8':pct>=50?'#fff8e0':'#fef0f0';var col=pct>=75?'#2a7030':pct>=50?'#906000':'#901010';return'<div class="hm-cell" style="background:'+bg+';color:'+col+'"><div class="hm-lbl">'+p.short.split(' ').slice(0,2).join(' ')+'</div><div class="hm-sc">'+sc+'/'+p.max+'</div></div>'}).join('')+'<div class="hm-cell" style="background:'+(S.speed.pts>=7?'#e8f8e8':S.speed.pts>=4?'#fff8e0':'#fef0f0')+';color:'+(S.speed.pts>=7?'#2a7030':S.speed.pts>=4?'#906000':'#901010')+'"><div class="hm-lbl">Speed</div><div class="hm-sc">'+S.speed.pts+'/10</div></div>'}
+  var fn=document.getElementById('fnRows');if(fn){fn.innerHTML=[{l:'Presales',pid:'funnel'},{l:'Sales enablement',pid:'funnel'},{l:'Onboarding',pid:'funnel'},{l:'Enablement',pid:'enable'},{l:'Adoption',pid:'funnel'},{l:'GTM readiness',pid:'gtm'},{l:'Customer health',pid:'health'},{l:'Expansion',pid:'health'}].map(function(f){var p=PILLARS.find(function(x){return x.id===f.pid});var met=Object.values(S.pillars[f.pid].checks).filter(Boolean).length,tot2=p.checks.length,pct=Math.round(met/tot2*100);return'<div class="fn-row"><div class="fn-lbl">'+f.l+'</div><div class="fn-bw"><div class="fn-bf" style="width:'+pct+'%;background:'+pc2col(pct)+'"></div></div><div class="fn-pct">'+pct+'%</div></div>'}).join('')}
+  buildAlertCards();
+}
+var RITS=[{t:'Strategic alignment review',d:'Top business priorities, goal alignment, cross-functional blockers, customer escalations, launch readiness'},{t:'Execution health check',d:'Delivery confidence, ownership clarity, dependencies, risks, KPI progress'},{t:'Customer & market pulse',d:'Customer feedback, competitive intelligence, industry changes, community insights, market opportunities'},{t:'Launch & adoption review',d:'Launch readiness, adoption metrics, enablement completion, GTM execution, funnel performance'},{t:'Innovation & automation review',d:'Manual process gaps, AI opportunities, automation candidates, scalability improvements, operational simplification'}];
+document.getElementById('ritList').innerHTML=RITS.map(function(r,i){return'<div class="rit-item"><input type="checkbox" id="rit'+i+'"><div><div class="rit-t">'+r.t+'</div><div class="rit-d">'+r.d+'</div></div></div>'}).join('');
+function showTab(id,btn){document.querySelectorAll('.tc').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('on')});document.getElementById('tc-'+id).classList.add('on');if(btn)btn.classList.add('on');if(id==='alerts')buildAlertCards();if(id==='best'){buildBpGrid();buildBpDetail()}if(id==='whatif')buildWhatIf();if(id==='dash')setTimeout(rerender,40);if(id==='culture')buildCulture()}
+document.getElementById('meetDate').value=new Date().toISOString().split('T')[0];
+buildSpdCks();buildPillars();buildAlertCards();rerender();
+</script>
+</body></html>
